@@ -32,7 +32,7 @@ doc.addPageTemplates([PageTemplate(id="two", frames=frames)])
 lead = size * 1.15
 body = ParagraphStyle("b", fontName="PTN", fontSize=size, leading=lead, spaceAfter=1.2)
 bul = ParagraphStyle("bul", parent=body, leftIndent=size * 0.8, firstLineIndent=-size * 0.8, spaceAfter=0.8)
-h1 = ParagraphStyle("h1", parent=body, fontName="PTN-B", fontSize=size + 3, leading=size + 4, spaceAfter=2)
+h1 = ParagraphStyle("h1", parent=body, fontName="PTN-B", fontSize=size + 3, leading=size + 4, spaceBefore=5, spaceAfter=2, keepWithNext=1)
 h2 = ParagraphStyle("h2", parent=body, fontName="PTN-B", fontSize=size + 1.5, leading=size + 2.5,
                     textColor="#1F4E79", spaceBefore=4, spaceAfter=1.5, keepWithNext=1)
 h3 = ParagraphStyle("h3", parent=body, fontName="PTN-B", fontSize=size + 0.5, leading=size + 1.5,
@@ -41,7 +41,10 @@ h3 = ParagraphStyle("h3", parent=body, fontName="PTN-B", fontSize=size + 0.5, le
 
 def inline(t):
     t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    t = t.replace("→", '<font name="DJ-B" size="%s">→</font>' % (size - 1))
+    t = t.replace("\ufe0f", "")
+    for ch, col in (("→", None), ("★", "#C08000"), ("⚠", "#C04000")):
+        c = ' color="%s"' % col if col else ""
+        t = t.replace(ch, '<font name="DJ-B" size="%s"%s>%s</font>' % (size - 1, c, ch))
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\*(.+?)\*", r'<font color="#555555"><b>\1</b></font>', t)
     return t
