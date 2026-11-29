@@ -24,13 +24,14 @@ M, GAP = 0.8 * cm, 0.5 * cm
 W, H = A4
 cw = (W - 2 * M - GAP) / 2
 doc = BaseDocTemplate(dst, pagesize=A4, leftMargin=M, rightMargin=M, topMargin=M, bottomMargin=M,
-                      title="Мини-шпаргалка: итоговое сочинение")
+                      title=open(src, encoding="utf-8").readline().lstrip("# ").strip())
 frames = [Frame(M, M, cw, H - 2 * M, id="c1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0),
           Frame(M + cw + GAP, M, cw, H - 2 * M, id="c2", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)]
 doc.addPageTemplates([PageTemplate(id="two", frames=frames)])
 
 lead = size * 1.15
 body = ParagraphStyle("b", fontName="PTN", fontSize=size, leading=lead, spaceAfter=1.2)
+bul = ParagraphStyle("bul", parent=body, leftIndent=size * 0.8, firstLineIndent=-size * 0.8, spaceAfter=0.8)
 h1 = ParagraphStyle("h1", parent=body, fontName="PTN-B", fontSize=size + 3, leading=size + 4, spaceAfter=2)
 h2 = ParagraphStyle("h2", parent=body, fontName="PTN-B", fontSize=size + 1.5, leading=size + 2.5,
                     textColor="#1F4E79", spaceBefore=4, spaceAfter=1.5, keepWithNext=1)
@@ -57,6 +58,8 @@ for line in open(src, encoding="utf-8").read().split("\n"):
         story.append(Paragraph(inline(line[3:]), h2))
     elif line.startswith("### "):
         story.append(Paragraph(inline(line[4:]), h3))
+    elif line.startswith("• "):
+        story.append(Paragraph(inline(line), bul))
     else:
         story.append(Paragraph(inline(line), body))
 doc.build(story)

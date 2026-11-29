@@ -61,6 +61,11 @@ for raw in open(src, encoding="utf-8").read().split("\n"):
         heading(line[3:], size + 1.5, (0x1F, 0x4E, 0x79), before=4)
     elif line.startswith("### "):
         heading(line[4:], size + 0.5, (0x80, 0x30, 0x30), before=2)
+    elif line.startswith("• "):
+        para = doc.add_paragraph()
+        para.paragraph_format.left_indent = Pt(size * 0.8)
+        para.paragraph_format.first_line_indent = Pt(-size * 0.8)
+        add_inline(para, line)
     else:
         add_inline(doc.add_paragraph(), line)
 
